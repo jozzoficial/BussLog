@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BussLog | Orientação acadêmica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #00a859;
+            --error: #d93025;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; cursor: pointer; }
+        .logo span { color: var(--accent); }
+
+        nav button {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            margin-left: 15px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav button:hover { color: white; }
+
+        .page { display: none; padding: 40px 5%; max-width: 1000px; margin: 0 auto; width: 90%; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .home-content { text-align: center; padding-top: 50px; }
+        .home-content h1 { font-size: 2.8rem; color: var(--primary); margin-bottom: 10px; }
+        .btn-start { 
+            background: var(--accent); color: white; padding: 15px 45px; 
+            border: none; border-radius: 50px; font-weight: 700; 
+            cursor: pointer; margin-top: 25px; font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,168,89,0.3);
+            transition: 0.3s;
+        }
+        .btn-start:hover { transform: scale(1.05); background: #008f4c; }
+
+        .card-info { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .unit-box { margin-top: 25px; border-left: 5px solid var(--primary); padding: 15px; background: #f0f4f8; border-radius: 0 10px 10px 0; }
+        .unit-box strong { color: var(--primary); display: block; margin-bottom: 5px; }
+
+        .form-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .input-group { display: flex; flex-direction: column; }
+        label { font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--primary); text-transform: uppercase; }
+        input { padding: 14px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; transition: 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; background: #fdfdfd; }
+        
+        .name-section { margin-bottom: 35px; border-bottom: 2px solid #f0f0f0; padding-bottom: 25px; }
+
+        #customModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:2000; justify-content:center; align-items:center; backdrop-filter: blur(4px); }
+        .modal-content { background:white; padding:40px; border-radius:20px; max-width:450px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+
+        #result-box { display: none; margin-top: 40px; padding: 40px; background: #eef9f3; border: 2px solid var(--accent); border-radius: 20px; text-align: center; }
+
+        .toast { position:fixed; top:30px; right:30px; background: var(--error); color:white; padding:15px 30px; border-radius:10px; z-index:9999; box-shadow:0 5px 15px rgba(0,0,0,0.2); font-weight:700; animation: slideIn 0.3s forwards; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        footer { background: #1a1a1a; color: #777; text-align: center; padding: 30px; margin-top: auto; font-size: 0.85rem; }
+        footer strong { color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">Buss<span>Log</span></div>
+        <nav>
+            <button onclick="showPage('home')">Início</button>
+            <button onclick="showPage('calculo')">Simulador</button>
+            <button onclick="showPage('sobre')">Sobre o Sistema</button>
+        </nav>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="home-content">
+            <h1>Bem-vindo ao <strong>BussLog</strong></h1>
+            <p>A sua bússola digital para encontrar o curso ideal na Universidade.</p>
+            <p>O BussLog analisa as suas competências nas disciplinas base do ensino médio e cruza com os requisitos técnicos dos cursos superiores da UNIKIVI, ajudando-o a tomar a melhor decisão para o seu futuro.</p>
+            <button class="btn-start" onclick="showPage('calculo')">Começar Simulação</button>
+        </div>
+    </section>
+
+    <section id="sobre" class="page">
+        <div class="card-info">
+            <h2>Informações do Sistema</h2>
+            <p>O <strong>BussLog</strong> é uma ferramenta piloto, dedicada exclusivamente à <strong>Universidade Kimpa Vita (UNIKIVI)</strong>.</p>
+            <h3>Unidades e Cursos</h3>
+            <div class="unit-box">
+                <strong>Instituto Politécnico (IP)</strong>
+                Cursos: Eng. Informática, Eng. Hidráulica, Agronomia, Enfermagem, Análises Clínicas.
+            </div>
+            <div class="unit-box">
+                <strong>Faculdade de Economia (FEC)</strong>
+                Cursos: Economia, Contabilidade, Administração Pública.
+            </div>
+            <div class="unit-box">
+                <strong>Faculdade de Direito (FD)</strong>
+                Cursos: Direito.
+            </div>
+
+            <h3>Critérios de Avaliação</h3>
+            <p>O sistema utiliza a escala de <strong>0 a 20 valores</strong>. O processamento realiza uma média ponderada cruzando as aptidões do utilizador com os pesos disciplinares de cada curso. O sistema multiplica a sua nota pelo peso da disciplina (chave) no curso e gera um índice de compatibilidade de 0% a 100%.</p>
+
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+            <p>Desenvolvido por: <strong>PROGRAMATHORs</strong></p>
+        </div>
+    </section>
+
+    <section id="calculo" class="page">
+        <div class="form-card">
+            <div class="name-section">
+                <label>Nome Completo do Candidato</label>
+                <input type="text" id="userName" style="width: 100%;" placeholder="Digite seu nome para o certificado de Recomendação">
+            </div>
+
+            <div class="grid-inputs">
+                <div class="input-group"><label>Matemática</label><input type="number" id="mat" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Português</label><input type="number" id="port" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Informática</label><input type="number" id="info" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Física</label><input type="number" id="fis" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Química</label><input type="number" id="qui" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Biologia</label><input type="number" id="bio" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>História</label><input type="number" id="hist" min="0" max="20" value="0"></div>
+                <div class="input-group"><label>Filosofia</label><input type="number" id="fil" min="0" max="20" value="0"></div>
+            </div>
+
+            <button class="btn-start" style="width: 100%;" onclick="validarEConfirmar()">Processar Recomendação</button>
+
+            <div id="result-box">
+                <p id="displayUser" style="text-transform: uppercase; font-size: 0.9rem; color: #666;"></p>
+                <p>O curso recomendado para o seu perfil é:</p>
+                <h2 id="res-curso" style="color: var(--primary); font-size: 2.2rem; margin-bottom: 10px;">---</h2>
+                <div id="res-perc" style="font-size: 1.2rem; font-weight: 800; color: var(--accent);"></div>
+                <button onclick="novaConsulta()" style="margin-top: 25px; background: none; border: 1px solid #aaa; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Nova Simulação</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="customModal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary); margin-top: 0;">Confirmar Envio</h2>
+            <p id="modalMsg" style="line-height: 1.6; color: #555;"></p>
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button onclick="fecharModal()" style="flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #ccc; cursor: pointer;">Revisar Notas</button>
+                <button onclick="executarCalculo()" style="flex: 1; padding: 12px; border-radius: 10px; border: none; background: var(--accent); color: white; cursor: pointer; font-weight: 700;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>BussLog | Sistema de Orientação Académica</p>
+        <p><strong>PROGRAMATHORs</strong> | &copy; 2026 TaketWare</p>
+    </footer>
+
+    <script>
+        function showPage(p) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(p).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function exibirErro(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.innerText = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 3500);
+        }
+
+        function fecharModal() { document.getElementById('customModal').style.display = 'none'; }
+
+        function validarEConfirmar() {
+            const nome = document.getElementById('userName').value.trim();
+            if(!nome) { exibirErro("Erro: Insira o seu nome completo."); return; }
+
+            let total = 0;
+            let foraEscopo = false;
+            document.querySelectorAll('input[type="number"]').forEach(i => {
+                const v = parseFloat(i.value);
+                total += v;
+                if(v < 0 || v > 20 || isNaN(v)) { foraEscopo = true; i.style.borderColor = "var(--error)"; }
+                else { i.style.borderColor = "#eee"; }
+            });
+
+            if(foraEscopo) { exibirErro("Erro: As notas permitidas são de 0 a 20 valores."); return; }
+            if(total === 0) { exibirErro("Atenção: Atribua valores às disciplinas para processar."); return; }
+
+            document.getElementById('modalMsg').innerText = `Sr(a). ${nome}, confirma que os dados inseridos representam fielmente o seu histórico escolar?`;
+            document.getElementById('customModal').style.display = 'flex';
+        }
+
+        async function executarCalculo() {
+            fecharModal();
+            const g = (id) => document.getElementById(id).value || 0;
+            const query = `matematica=${g('mat')}&portugues=${g('port')}&informatica=${g('info')}&fisica=${g('fis')}&quimica=${g('qui')}&biologia=${g('bio')}&historia=${g('hist')}&filosofia=${g('fil')}`;
+            
+            try {
+                const r = await fetch(`http://localhost:8000/api/recomendar?${query}`);
+                const d = await r.json();
+
+                if(d.compatibilidade <= 0) {
+                    exibirErro("A pontuação é insuficiente para sugerir um curso.");
+                    return;
+                }
+
+                document.getElementById('displayUser').innerText = `Candidato(a): ${document.getElementById('userName').value}`;
+                document.getElementById('res-curso').innerText = d.curso.replace(/_/g, ' ').toUpperCase();
+                document.getElementById('res-perc').innerText = `${d.compatibilidade.toFixed(2)}% de Compatibilidade`;
+                document.getElementById('result-box').style.display = 'block';
+                
+                limparCampos();
+                document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
+            } catch (e) {
+                exibirErro("Falha: O servidor BussLog não está ativo.");
+            }
+        }
+
+        function limparCampos() { document.querySelectorAll('input[type="number"]').forEach(i => i.value = 0); }
+        function novaConsulta() { 
+            document.getElementById('result-box').style.display = 'none'; 
+            document.getElementById('userName').value = "";
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
